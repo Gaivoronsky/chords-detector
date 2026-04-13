@@ -1,0 +1,9 @@
+tensorflow>=2.14,<2.16
+keras>=2.14,<3
+autochord
+fastapi
+uvicorn[standard]
+librosa>=0.8
+python-multipart
+slowapi
+structlog

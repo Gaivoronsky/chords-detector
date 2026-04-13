@@ -1,0 +1,318 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.plan{padding:1.5rem 0;display:flex;flex-direction:column;gap:1.5rem}
+.phase-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.phase-header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.phase-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+.phase-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.phase-meta{margin-left:auto;font-size:12px;color:var(--color-text-secondary);white-space:nowrap}
+.phase-body{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.task-row{display:flex;gap:10px;align-items:flex-start}
+.task-dot{width:6px;height:6px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.task-content{flex:1}
+.task-title{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.4}
+.task-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px;line-height:1.5}
+.code-pill{display:inline-block;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:4px;padding:1px 6px;font-family:var(--font-mono);font-size:11px;color:var(--color-text-secondary);margin-right:4px}
+.tag{display:inline-block;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:500;margin-right:4px}
+.tag-teal{background:#E1F5EE;color:#085041}
+.tag-purple{background:#EEEDFE;color:#3C3489}
+.tag-amber{background:#FAEEDA;color:#633806}
+.tag-gray{background:#F1EFE8;color:#444441}
+.tag-coral{background:#FAECE7;color:#712B13}
+@media(prefers-color-scheme:dark){
+  .tag-teal{background:#085041;color:#9FE1CB}
+  .tag-purple{background:#3C3489;color:#CECBF6}
+  .tag-amber{background:#633806;color:#FAC775}
+  .tag-gray{background:#444441;color:#D3D1C7}
+  .tag-coral{background:#712B13;color:#F5C4B3}
+}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:4px 0}
+.file-tree{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 16px;font-family:var(--font-mono);font-size:12px;color:var(--color-text-secondary);line-height:1.9}
+.file-tree .dir{color:var(--color-text-primary);font-weight:500}
+.file-tree .note{color:var(--color-text-tertiary);font-style:italic}
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stack-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.stack-layer{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.stack-items{display:flex;flex-direction:column;gap:3px}
+.stack-item{font-size:12px;color:var(--color-text-primary)}
+.metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.metric-val{font-size:20px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.metric-label{font-size:11px;color:var(--color-text-secondary);margin-top:4px}
+.warn-box{background:var(--color-background-warning);border:0.5px solid var(--color-border-warning);border-radius:var(--border-radius-md);padding:10px 14px;font-size:12px;color:var(--color-text-warning)}
+</style>
+
+<div class="plan">
+
+<div class="metrics-row">
+  <div class="metric"><div class="metric-val">4</div><div class="metric-label">фазы</div></div>
+  <div class="metric"><div class="metric-val">~10</div><div class="metric-label">дней итого</div></div>
+  <div class="metric"><div class="metric-val">25</div><div class="metric-label">классов аккордов</div></div>
+  <div class="metric"><div class="metric-val">3</div><div class="metric-label">Docker сервиса</div></div>
+</div>
+
+<div class="phase-card">
+  <div class="phase-header">
+    <div class="phase-num" style="background:#E1F5EE;color:#085041">1</div>
+    <div class="phase-title">Бэкенд — chord engine</div>
+    <div class="phase-meta">дни 1–3</div>
+  </div>
+  <div class="phase-body">
+    <div class="task-row">
+      <div class="task-dot" style="background:#1D9E75"></div>
+      <div class="task-content">
+        <div class="task-title">Окружение и зависимости</div>
+        <div class="task-sub"><span class="code-pill">autochord</span><span class="code-pill">fastapi</span><span class="code-pill">uvicorn</span><span class="code-pill">librosa</span><span class="code-pill">python-multipart</span><span class="code-pill">ffmpeg</span> — все системные зависимости в Dockerfile</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#1D9E75"></div>
+      <div class="task-content">
+        <div class="task-title">chord_engine.py — обёртка над autochord</div>
+        <div class="task-sub">Принимает bytes, сохраняет во temp-файл, запускает <span class="code-pill">autochord.recognize()</span>, возвращает <span class="code-pill">list[{start, end, chord}]</span>. Поддержка wav / mp3 / ogg через ffmpeg.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#1D9E75"></div>
+      <div class="task-content">
+        <div class="task-title">FastAPI endpoints</div>
+        <div class="task-sub">
+          <span class="code-pill">POST /analyze</span> — загрузка файла, возврат JSON с аккордами<br>
+          <span class="code-pill">WS /stream</span> — WebSocket, принимает PCM-чанки (2 сек буфер), отдаёт аккорд в реальном времени<br>
+          <span class="code-pill">GET /health</span> — healthcheck для Docker
+        </div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#1D9E75"></div>
+      <div class="task-content">
+        <div class="task-title">Dockerfile бэкенда</div>
+        <div class="task-sub"><span class="code-pill">python:3.11-slim</span> + apt-get ffmpeg libsndfile1. Модель autochord скачивается при первом запуске и кэшируется в volume.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#1D9E75"></div>
+      <div class="task-content">
+        <div class="task-title">Тест curl</div>
+        <div class="task-sub"><span class="code-pill">curl -F "file=@test.wav" localhost:8000/analyze</span> — убедиться что возвращаются аккорды до начала фронтенда</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="phase-card">
+  <div class="phase-header">
+    <div class="phase-num" style="background:#EEEDFE;color:#3C3489">2</div>
+    <div class="phase-title">Фронтенд React — UI</div>
+    <div class="phase-meta">дни 4–6</div>
+  </div>
+  <div class="phase-body">
+    <div class="task-row">
+      <div class="task-dot" style="background:#7F77DD"></div>
+      <div class="task-content">
+        <div class="task-title">Захват аудио из браузера</div>
+        <div class="task-sub">Hook <span class="code-pill">useAudioCapture</span>: <span class="code-pill">getUserMedia({audio:true})</span> → <span class="code-pill">AudioContext</span> → <span class="code-pill">ScriptProcessor</span> → PCM Int16 чанки по ~2 сек. Показываем waveform через Canvas.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#7F77DD"></div>
+      <div class="task-content">
+        <div class="task-title">WebSocket клиент</div>
+        <div class="task-sub">Hook <span class="code-pill">useChordStream</span>: открывает WS к <span class="code-pill">/stream</span>, отправляет чанки, получает <span class="code-pill">{chord, confidence}</span>, обновляет state. Reconnect при обрыве.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#7F77DD"></div>
+      <div class="task-content">
+        <div class="task-title">Компонент CurrentChord</div>
+        <div class="task-sub">Крупно отображает текущий аккорд (80px). SVG-диаграмма грифа с позицией пальцев для основных 25 аккордов (статичный mapping). Анимация смены аккорда.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#7F77DD"></div>
+      <div class="task-content">
+        <div class="task-title">Режим загрузки файла</div>
+        <div class="task-sub">Drag&drop или input[file] → <span class="code-pill">POST /analyze</span> → таймлайн аккордов с timestamp, скролл, экспорт в текст.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#7F77DD"></div>
+      <div class="task-content">
+        <div class="task-title">Dockerfile фронтенда</div>
+        <div class="task-sub">Multi-stage: <span class="code-pill">node:20-alpine</span> для build → <span class="code-pill">nginx:alpine</span> для serve. Переменные окружения через <span class="code-pill">VITE_API_URL</span>.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="phase-card">
+  <div class="phase-header">
+    <div class="phase-num" style="background:#FAEEDA;color:#633806">3</div>
+    <div class="phase-title">Docker Compose — сборка</div>
+    <div class="phase-meta">дни 7–8</div>
+  </div>
+  <div class="phase-body">
+    <div class="task-row">
+      <div class="task-dot" style="background:#BA7517"></div>
+      <div class="task-content">
+        <div class="task-title">docker-compose.yml</div>
+        <div class="task-sub">3 сервиса: <span class="code-pill">backend</span> (port 8000), <span class="code-pill">frontend</span> (port 3000), <span class="code-pill">nginx</span> (port 80). Nginx проксирует <span class="code-pill">/api</span> и <span class="code-pill">/ws</span> на бэкенд, остальное на фронтенд.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#BA7517"></div>
+      <div class="task-content">
+        <div class="task-title">nginx.conf</div>
+        <div class="task-sub">WebSocket upgrade для <span class="code-pill">/ws/</span> — обязательно прописать <span class="code-pill">proxy_http_version 1.1</span> + <span class="code-pill">Upgrade</span> + <span class="code-pill">Connection</span> headers, иначе WS не работает через nginx.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#BA7517"></div>
+      <div class="task-content">
+        <div class="task-title">Кэш модели autochord</div>
+        <div class="task-sub">Volume <span class="code-pill">model-cache:/root/.autochord</span> — модель (~150MB) скачивается один раз при первом старте, не пересоздаётся при рестарте контейнера.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#BA7517"></div>
+      <div class="task-content">
+        <div class="task-title">Переменные окружения</div>
+        <div class="task-sub">Файл <span class="code-pill">.env</span>: <span class="code-pill">WORKERS=2</span>, <span class="code-pill">MAX_FILE_MB=50</span>, <span class="code-pill">CORS_ORIGINS</span>. <span class="code-pill">.env.example</span> коммитится, сам <span class="code-pill">.env</span> в .gitignore.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#BA7517"></div>
+      <div class="task-content">
+        <div class="task-title">Smoke test</div>
+        <div class="task-sub"><span class="code-pill">docker compose up --build</span> → открыть localhost:80 → проверить загрузку файла и real-time режим.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="phase-card">
+  <div class="phase-header">
+    <div class="phase-num" style="background:#F1EFE8;color:#444441">4</div>
+    <div class="phase-title">Полировка и деплой</div>
+    <div class="phase-meta">дни 9–10</div>
+  </div>
+  <div class="phase-body">
+    <div class="task-row">
+      <div class="task-dot" style="background:#888780"></div>
+      <div class="task-content">
+        <div class="task-title">Обработка ошибок</div>
+        <div class="task-sub">Таймаут анализа (30 сек), лимит размера файла, сообщение если микрофон не разрешён, fallback если autochord не смог распознать.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#888780"></div>
+      <div class="task-content">
+        <div class="task-title">Производительность</div>
+        <div class="task-sub">Буферизация 2 сек на WS-стриме — баланс между latency и точностью. При необходимости — параллельный быстрый режим через librosa chroma (100ms, без нейросети).</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#888780"></div>
+      <div class="task-content">
+        <div class="task-title">HTTPS для production</div>
+        <div class="task-sub"><span class="code-pill">getUserMedia</span> требует HTTPS в браузере (кроме localhost). Добавить Certbot + Let's Encrypt в nginx или вынести за Traefik/Caddy.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-dot" style="background:#888780"></div>
+      <div class="task-content">
+        <div class="task-title">Деплой</div>
+        <div class="task-sub">VPS с Docker: <span class="code-pill">git clone</span> → <span class="code-pill">cp .env.example .env</span> → <span class="code-pill">docker compose up -d</span>. Или cloud run / fly.io для serverless.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 20px">
+  <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:12px">Структура проекта</div>
+  <div class="file-tree">
+<span class="dir">guitar-chord-app/</span>
+├── <span class="dir">backend/</span>
+│   ├── main.py               <span class="note"># FastAPI app, endpoints</span>
+│   ├── chord_engine.py       <span class="note"># autochord wrapper</span>
+│   ├── requirements.txt
+│   └── Dockerfile
+├── <span class="dir">frontend/</span>
+│   ├── <span class="dir">src/</span>
+│   │   ├── <span class="dir">hooks/</span>
+│   │   │   ├── useAudioCapture.ts
+│   │   │   └── useChordStream.ts
+│   │   ├── <span class="dir">components/</span>
+│   │   │   ├── CurrentChord.tsx  <span class="note"># большой аккорд + гриф</span>
+│   │   │   ├── ChordTimeline.tsx <span class="note"># для файлового режима</span>
+│   │   │   └── Waveform.tsx
+│   │   └── App.tsx
+│   ├── package.json
+│   └── Dockerfile
+├── nginx.conf
+├── docker-compose.yml
+├── .env.example
+└── README.md
+  </div>
+</div>
+
+<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 20px">
+  <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:12px">Стек</div>
+  <div class="stack-grid">
+    <div class="stack-card">
+      <div class="stack-layer">Модель</div>
+      <div class="stack-items">
+        <div class="stack-item">autochord (Bi-LSTM-CRF)</div>
+        <div class="stack-item">NNLS-Chroma VAMP</div>
+        <div class="stack-item">25 chord классов</div>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-layer">Бэкенд</div>
+      <div class="stack-items">
+        <div class="stack-item">Python 3.11</div>
+        <div class="stack-item">FastAPI + uvicorn</div>
+        <div class="stack-item">librosa + ffmpeg</div>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-layer">Фронтенд</div>
+      <div class="stack-items">
+        <div class="stack-item">React + TypeScript</div>
+        <div class="stack-item">Vite</div>
+        <div class="stack-item">Web Audio API</div>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-layer">Инфра</div>
+      <div class="stack-items">
+        <div class="stack-item">Docker Compose</div>
+        <div class="stack-item">nginx (reverse proxy)</div>
+        <div class="stack-item">volume для модели</div>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-layer">Аудио pipeline</div>
+      <div class="stack-items">
+        <div class="stack-item">getUserMedia → PCM</div>
+        <div class="stack-item">WebSocket стрим</div>
+        <div class="stack-item">2 сек буфер</div>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-layer">Режимы</div>
+      <div class="stack-items">
+        <div class="stack-item">Real-time (микрофон)</div>
+        <div class="stack-item">File upload (wav/mp3)</div>
+        <div class="stack-item">Таймлайн аккордов</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="warn-box">
+  Важно: <span style="font-weight:500">getUserMedia требует HTTPS</span> в production — на localhost работает без него, но на любом домене нужен TLS-сертификат. Без HTTPS браузер заблокирует доступ к микрофону.
+</div>
+
+</div>
